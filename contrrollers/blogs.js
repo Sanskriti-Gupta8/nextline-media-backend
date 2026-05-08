@@ -60,45 +60,10 @@ const getMyBlogs = async (req, res)=>{
 
 
 const updateBlogs = async (req, res) => {
-  const { userId } = req.user;
-  const { id: BlogId } = req.params;
-  const { title, content, category } = req.body;
-
-  if (!title || !content || !category) {
-    return res.status(StatusCodes.BAD_REQUEST).json({ msg: "Please provide title, category and content " });
-  }
-
-  try {
-    const blog = await Blog.findOneAndUpdate(
-      { _id: BlogId, createdBy: userId },
-      { title, content, category },
-      { new: true, runValidators: true }
-    );
-
-    if (!blog) {
-      return res.status(StatusCodes.NOT_FOUND).json({ msg: `No blog found with id ${BlogId}` });
-    }
-
-    return res.status(StatusCodes.OK).json({ msg: "Blog updated", blog });
-  } catch (error) {
-    return res.status(500).json({ msg: "Internal Server Error", error });
-  }
 };
 
 
 const deleteBlogs = async (req, res) => {
-  const {userId} = req.user;
-  const {id: blogId} = req.params;
-  try {
-    const blog = await Blog.findOneAndDelete({_id: blogId, createdBy: userId})
-    if(!blog){
-      res.status(401).json({msg: `blog with id ${blogId} not found`})
-    }
-    return res.status(200).json({msg: `blog with id ${blogId} deleted`})
-
-  } catch (error) {
-    res.status(500).json({msg: `Internal Server Error`, error: error})
-  }
 };
 
 module.exports = {
